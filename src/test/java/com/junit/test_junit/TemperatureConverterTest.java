@@ -1,6 +1,7 @@
 package com.junit.test_junit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +22,6 @@ class TemperatureConverterTest {
      * así cada prueba parte de un estado fresco sin depender de las demás.
      */
     @BeforeEach
-    @SuppressWarnings("unused")
     void setUp() {
         converter = new TemperatureConverter();
     }
@@ -74,5 +74,13 @@ class TemperatureConverterTest {
         assertEquals(100.0, result, 0.0001);
     }
 
-   
+    @Test
+    void testKelvinNegativoLanzaExcepcion() {
+        // Arrange: un valor negativo en Kelvin es físicamente imposible
+        double kelvin = -5.0;
+
+        // Act & Assert: verifico que se lanza IllegalArgumentException.
+        // Combino Act y Assert porque assertThrows ejecuta y captura la excepción a la vez.
+        assertThrows(IllegalArgumentException.class, () -> converter.kelvinToCelsius(kelvin));
+    }
 }
