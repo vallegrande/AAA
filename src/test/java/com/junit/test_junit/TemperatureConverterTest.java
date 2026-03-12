@@ -36,6 +36,7 @@ class TemperatureConverterTest {
 
         // Assert: 100°C equivale a 212°F
         assertEquals(212.0, result);
+        
     }
 
     @Test
